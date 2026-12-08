@@ -1,0 +1,3 @@
+<?php require '../inc/config.php';need('admin');
+$l=rows(q("SELECT a.*,u.nama,u.role FROM activity_logs a LEFT JOIN users u ON u.id=a.user_id ORDER BY a.id DESC LIMIT 200"));top('Aktivitas Pengguna');?>
+<div class="box"><div class="table-responsive"><table class="table table-sm"><thead><tr><th>Waktu</th><th>Pengguna</th><th>Aktivitas</th></tr></thead><tbody><?php foreach($l as $x)echo '<tr><td class="text-nowrap">'.date('d/m/Y H:i:s',strtotime($x['created_at'])).'</td><td>'.e($x['nama']??'(dihapus)').' <small class="text-muted">'.e($x['role']).'</small></td><td>'.e($x['aktivitas']).'</td></tr>';?></tbody></table></div></div><?php bottom();

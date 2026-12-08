@@ -1,0 +1,13 @@
+<?php require 'inc/config.php';
+$s=stats();$cats=rows(q("SELECT nama_kategori FROM categories ORDER BY id"));
+$ic=['wrench','recycle','person-workspace','chat-square-text','book','shield-check','three-dots'];?>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sistem Pengaduan Layanan Sekolah</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"><link href="assets/style.css" rel="stylesheet"></head><body>
+<nav class="topbar"><a class="brand" href="#"><i class="bi bi-megaphone-fill"></i> <?=e(cfg('nama_sekolah'))?></a><span class="ms-auto">
+<?php if(!empty($_SESSION['u'])):?><a class="btn btn-sm btn-light" href="<?=home()?>">Dashboard</a><?php else:?><a class="btn btn-sm btn-outline-light me-2" href="login.php">Login</a><a class="btn btn-sm btn-light" href="register.php">Daftar</a><?php endif;?></span></nav>
+<section class="hero"><div class="container"><h1>Sistem Pengaduan Layanan Sekolah</h1><p class="lead mt-3"><?=e(cfg('tagline'))?> Siswa, wali murid, dan guru dapat melaporkan fasilitas rusak, kebersihan, pelayanan, kritik, dan saran.</p>
+<a class="btn btn-light btn-lg mt-2" href="<?=empty($_SESSION['u'])?'register.php':home()?>"><i class="bi bi-pencil-square"></i> Buat Pengaduan</a></div></section>
+<div class="container pb-5" style="margin-top:-90px;position:relative"><div class="row g-3 mb-5 text-center"><?php foreach([['Total','Laporan masuk'],['Diproses','Sedang diproses'],['Selesai','Telah selesai']] as $x):?><div class="col-md-4"><div class="box mb-0"><div class="fs-1 fw-bold" style="color:var(--navy)"><?=$s[$x[0]]?></div><?=$x[1]?></div></div><?php endforeach;?></div>
+<h4 class="mb-3" style="color:var(--navy)">Kategori Pengaduan</h4><div class="row g-3 mb-5"><?php foreach($cats as $i=>$c):?><div class="col-6 col-md-3"><div class="cat"><i class="bi bi-<?=$ic[$i%7]?> fs-3" style="color:var(--navy)"></i><div class="fw-semibold mt-1"><?=e($c['nama_kategori'])?></div></div></div><?php endforeach;?></div>
+<h4 class="mb-3" style="color:var(--navy)">Cara Kerja</h4><div class="box"><ol class="mb-0"><li>Daftar akun atau login.</li><li>Isi formulir pengaduan beserta foto bukti (opsional).</li><li>Petugas memproses dan memberi tanggapan.</li><li>Pantau status laporan dari dashboard Anda.</li></ol></div>
+<p class="text-center text-muted mt-4">Kontak: <?=e(cfg('kontak'))?></p></div></body></html>

@@ -1,0 +1,43 @@
+:root{--navy:#0a2a5e;--navy2:#123b7d;--blue:#1f5aa8;--sky:#e6f1fc;--sky2:#bcd9f5;--bg:linear-gradient(rgba(230,241,252,.93),rgba(230,241,252,.96)),url('gedung.jpg') center bottom/cover fixed,url('gedung.svg') center bottom/cover fixed}
+*{scroll-behavior:smooth}
+body{background:var(--bg);font-family:"Segoe UI",system-ui,sans-serif;color:#1b2a41;min-height:100vh}
+.topbar{position:fixed;top:0;left:0;right:0;height:60px;background:rgba(10,42,94,.92);backdrop-filter:blur(10px);display:flex;align-items:center;padding:0 1.25rem;z-index:1040;box-shadow:0 2px 14px rgba(10,42,94,.25)}
+.brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:.2px;margin-left:.5rem}
+.sidebar{background:linear-gradient(180deg,var(--navy2),var(--navy))!important;width:250px;padding-top:.5rem}
+@media(min-width:992px){.sidebar{position:fixed;top:60px;bottom:0;left:0;display:block!important;visibility:visible!important;transform:none!important}.content{margin-left:250px}}
+.sidebar .nav-link{color:#cfe0f7;padding:.8rem 1.1rem;margin:.2rem .75rem;border-radius:10px;transition:all .25s}
+.sidebar .nav-link i{margin-right:.65rem}
+.sidebar .nav-link:hover{background:rgba(255,255,255,.1);color:#fff;transform:translateX(3px)}
+.sidebar .nav-link.active{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.content{padding:84px 1.5rem 2rem;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page-title{color:var(--navy);font-weight:800;margin-bottom:1.25rem}
+.box{background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.7);border-radius:16px;padding:1.4rem;box-shadow:0 8px 24px rgba(10,42,94,.08);margin-bottom:1.25rem}
+.stat{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,.95);border-radius:16px;padding:1.2rem;border:0;box-shadow:0 8px 24px rgba(10,42,94,.09);transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--navy)}
+.stat:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(10,42,94,.15)}
+.stat i{font-size:1.6rem;color:#fff;background:var(--navy);width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
+.stat .n{font-size:1.8rem;font-weight:800;line-height:1}.stat .l{color:#5b6b82;font-size:.9rem}
+.stat.info:before,.stat.info i{background:#0dcaf0}.stat.info i{color:#05323c}
+.stat.warn:before,.stat.warn i{background:#ffc107}.stat.warn i{color:#4a3600}
+.stat.ok:before,.stat.ok i{background:#198754}
+.table thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#5b6b82;border-bottom:2px solid var(--sky2)}
+.table>:not(caption)>*>*{padding:.85rem .6rem}
+.empty{padding:2.5rem;text-align:center;color:#6b7a90}
+.btn{border-radius:10px;transition:all .2s}.btn-navy,.btn-navy:focus{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border:0}
+.btn-navy:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(10,42,94,.3);color:#fff}
+.form-control,.form-select{border-radius:10px;padding:.65rem .85rem;border-color:#cdd9e8}
+.form-control:focus,.form-select:focus{border-color:var(--blue);box-shadow:0 0 0 .2rem rgba(31,90,168,.18)}
+.badge{padding:.45em .8em;border-radius:20px;font-weight:600}
+.hero{background:linear-gradient(180deg,rgba(10,42,94,.88) 0%,rgba(10,42,94,.55) 60%,rgba(10,42,94,.2) 100%),url('gedung.jpg') center bottom/cover,url('gedung.svg') center bottom/cover;color:#fff;padding:150px 0 190px}
+.hero h1{font-weight:800;font-size:clamp(2rem,5vw,3.4rem);max-width:760px;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+.hero .btn-light{border-radius:30px;padding:.8rem 1.8rem;font-weight:600;color:var(--navy);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.hero .btn-light:hover{transform:translateY(-3px)}
+.cat{background:#fff;border-radius:16px;padding:1.2rem;border:0;box-shadow:0 8px 20px rgba(10,42,94,.08);transition:all .25s;height:100%}
+.cat:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(10,42,94,.16)}
+.cat i{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--sky);margin-bottom:.4rem}
+.authbox{max-width:450px;margin:100px auto 30px;padding:2rem;border-radius:20px;animation:fade .5s ease}
+body:has(.authbox){background:linear-gradient(rgba(10,42,94,.55),rgba(10,42,94,.35)),url('gedung.jpg') center bottom/cover fixed,url('gedung.svg') center bottom/cover fixed}
+.tl{border-left:3px solid var(--sky2);padding-left:1rem;margin-left:.4rem}
+.tl>div{margin-bottom:1rem;position:relative}.tl>div:before{content:"";position:absolute;left:-1.4rem;top:.35rem;width:11px;height:11px;border-radius:50%;background:var(--navy)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
